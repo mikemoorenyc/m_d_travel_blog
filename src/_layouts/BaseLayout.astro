@@ -1,0 +1,67 @@
+---
+import "@/styles/global.css";
+import { actions } from "astro:actions";
+import faviconSizes from "@/assets/faviconSizes";
+interface Props {
+    pageTitle?: string;
+    meta?: string;
+    children: any;
+    slug?: string;
+}
+const { pageTitle, meta } = Astro.props;
+const { data, error } = await Astro.callAction(
+    actions.settings.getMainSettings,
+    "",
+);
+if (error) {
+    throw new Error(`${error.code}: ${error.message}`);
+}
+
+const descriptionText = meta || data.siteDescription;
+---
+
+<!doctype html>
+<html lang="en" class="bg-bg text-for">
+    <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Sofia+Sans:ital,wght@0,1..1000;1,1..1000&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&display=swap"
+            rel="stylesheet"
+        />
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+        {descriptionText && (
+            <meta
+                name="description"
+                content={descriptionText}
+                itemprop="description"
+            />
+        )}
+        <link rel="icon" href={"/api/logo.svg"} type="image/svg+xml" />
+        <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+        {faviconSizes.map((s) => (
+            <link
+                rel="icon"
+                type="image/png"
+                sizes={`${s}x${s}`}
+                href={`/favicons/${s}.png`}
+            />
+        ))}
+        <link
+            rel="apple-touch-icon"
+            sizes="180x180"
+            href="/favicons/apple-touch-icon.png"
+        />
+
+        <meta name="generator" content={Astro.generator} />
+        <title>
+            {`${pageTitle?`${pageTitle} - `:""}${data.siteTitle}${data.siteTagline?` - ${data.siteTagline}`:""}`}
+        </title>
+    </head>
+    <body class="">
+        <slot />
+        <div id="modal-container"></div>
+    </body>
+</html>

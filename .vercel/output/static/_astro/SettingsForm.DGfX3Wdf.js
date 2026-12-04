@@ -1,0 +1,1 @@
+import"./disclose-version.xihTtKlq.js";import{L as e,g as t,v as n}from"./client.gkgPA22W.js";e();var r=n(`<div>asdfasf</div>`);function i(e){var n=r();t(e,n)}export{i as default};

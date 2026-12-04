@@ -1,0 +1,13 @@
+---
+import BaseLayout from "@/_layouts/BaseLayout.astro";
+import SignInForm from "./_component/SignInForm.svelte";
+import SignInContainer from "@/_components/SignInContainer.astro";
+
+export const prerender = false;
+---
+
+<BaseLayout>
+    <SignInContainer title="Sign in">
+        <SignInForm client:load />
+    </SignInContainer>
+</BaseLayout>

@@ -12,6 +12,25 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^7.4.11"
+    "@astrojs/svelte": "^9.1.5",
+    "@astrojs/vercel": "^11.0.21",
+    "@iconify-json/carbon": "^1.2.30",
+    "@neondatabase/serverless": "^1.2.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.11",
+    "better-auth": "^1.7.23",
+    "country-flag-emoji-polyfill": "^0.1.10",
+    "emoji-picker-element": "^1.30.0",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "svelte": "^5.57.3",
+    "svelte-portal": "^2.2.1",
+    "tailwindcss": "^4.3.5",
+    "takumi-js": "^2.22.1",
+    "typescript": "^6.0.3"
+  },
+  "devDependencies": {
+    "@iconify/tailwind4": "^1.2.3",
+    "@types/pg": "^8.23.1"
   }
 }
