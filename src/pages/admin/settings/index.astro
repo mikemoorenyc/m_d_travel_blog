@@ -20,10 +20,10 @@ let formData = data;
 <BaseLayout pageTitle={`${"Main settings"} - Admin`}>
     <AdminUI
         client:load
-        settings={data}
+
         pageSlug="settings"
         pageTitle="Main settings"
     >
-        <SettingsForm client:load settings={formData} />
+        <SettingsForm settings={formData} client:load />
     </AdminUI>
 </BaseLayout>

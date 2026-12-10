@@ -1,0 +1,19 @@
+---
+import { actions } from "astro:actions";
+
+const regions = await Astro.callAction(actions.tags.getAllRegions, "");
+
+if (regions.error) {
+    console.log(regions.error);
+    throw new Error("Couldn't load regions " + String(regions.error));
+}
+console.log(regions.data);
+
+const tags = await Astro.callAction(actions.tags.getAllTags, "");
+
+if (tags.error) {
+    console.log(tags.error);
+    throw new Error("Couldn't load tags " + String(tags.error));
+}
+console.log(tags.data);
+---

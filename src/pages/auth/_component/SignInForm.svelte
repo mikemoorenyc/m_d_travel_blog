@@ -45,7 +45,7 @@
 
 <div class="h-4"></div>
 
-<Button label="Sign in" disabled={status==="sending"} ></Button>
+<Button label="Sign in" disabled={status==="sending"} type="submit"></Button>
 </form>
 <br/>
 <button onclick={async (e)=> {

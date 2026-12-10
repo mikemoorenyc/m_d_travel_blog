@@ -1,6 +1,5 @@
 import { defineAction, type ActionAPIContext } from "astro:actions";
-import { z } from "astro/zod";
-import { auth as serverAuth } from "@/utils/auth";
+import {z} from "astro/zod"
 import { ActionError } from "astro:actions";
 import { MainSettings, type TMainSettings } from "@/schema/settings";
 import { pool } from "@/utils/db";
@@ -48,6 +47,19 @@ const updateMainSettings = async (data: TMainSettings): Promise<TMainSettings> =
 
 
 
+}
+
+export const getAllSlugsDefault = async (type: string): Promise<{ slug: string, id: string }[]> => {
+  try {
+    const { rows } = await pool.query(`SELECT slug,id FROM ${type}`);
+    let r = z.array(z.object({
+      slug: z.string(),
+      id:z.string()
+    })).parse(rows);
+    return r;
+  } catch (error) {
+    throw new ActionError({code:"INTERNAL_SERVER_ERROR",message:"Couldn't pull trip slugs "+String(error)})
+  }
 }
 
 export const settings = {

@@ -1,0 +1,61 @@
+---
+import BaseLayout from "@/_layouts/BaseLayout.astro";
+import EditTripForm from "./_components/EditTripForm.svelte";
+import Button from "@/_components/Button.svelte";
+import { ActionError, actions } from "astro:actions";
+import AdminUI from "@/_layouts/AdminUI.svelte";
+import type { TTrip } from "@/schema/trips";
+import { ZTrip } from "@/schema/trips";
+
+export const prerender = false;
+
+const { id } = Astro.params;
+const url = new URL(Astro.request.url);
+if (!id) {
+    console.log(id);
+    throw new Error("no id");
+}
+let trip: TTrip;
+if (id === "new") {
+    trip = ZTrip.parse({
+        title: "New trip",
+        id: "new",
+        created_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
+        slug: "new-trip",
+    });
+} else {
+    const { data, error } = await Astro.callAction(actions.trips.getTrip, id);
+    if (error) {
+        throw new Error("Couldn't get trip: " + id + ":" + String(error));
+    }
+    if (data === false) {
+        return Astro.redirect("/404");
+    }
+    trip = data;
+}
+const slugs = await Astro.callAction(actions.trips.getAllSlugs, "");
+if (slugs.error) {
+    console.log(slugs.error.message);
+    throw new Error("Couldn't get slugs for trips:" + slugs.error.message);
+}
+---
+
+<BaseLayout
+    pageTitle={`${id == "new" ? "New trip" : `Edit ${trip.title}`} - Admin`}
+>
+    <AdminUI
+        client:load
+
+        pageSlug="trips"
+        pageTitle={id === "new" ? "Create new trip" : "Edit trip"}
+    >
+        <EditTripForm
+            trip={trip}
+            slugs={slugs.data}
+            isNew={id === "new"}
+            url={`${url.protocol}//${url.host}`}
+            client:load
+        />
+    </AdminUI>
+</BaseLayout>

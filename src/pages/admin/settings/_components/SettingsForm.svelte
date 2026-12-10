@@ -8,10 +8,13 @@
     import { useSaveWarning } from "@/_lib/UseSaveWarning.svelte";
     import SaveFooter from "./SaveFooter.svelte";
     import ModalBackDrop from "@/_components/ModalBackDrop.svelte";
+    import {alert,confirm} from "@/_components/Dialog/dialog-store.svelte"
     type TProps = {
       settings:TMainSettings,
 
     }
+
+
     let {settings,}:TProps = $props();
     let baseValues = untrack(()=>{return {...settings}});
     let formValues = $state(baseValues);
@@ -31,11 +34,11 @@
         error = update.error.message
         return ;
       }
-      formState = "success";
+      formState="idle"
+     // formState = "success";
       warning.removeSaveWarning();
-      setTimeout(()=> {
-        window.location.href=window.location.href;
-      },2000)
+      await alert({message:"Settings saved successfully ✅"})
+      window.location.href=window.location.href;
 
     }
 
@@ -46,6 +49,7 @@
 
 
 </script>
+
     <form onsubmit={save}>
         {#if error}
             <div class={`${success?"bg-for":"bg-caution"} text-bg py-2 px-4 rounded-sm mb-4`}>

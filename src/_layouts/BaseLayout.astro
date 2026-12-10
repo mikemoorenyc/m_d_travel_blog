@@ -60,7 +60,7 @@ const descriptionText = meta || data.siteDescription;
             {`${pageTitle?`${pageTitle} - `:""}${data.siteTitle}${data.siteTagline?` - ${data.siteTagline}`:""}`}
         </title>
     </head>
-    <body class="">
+    <body class="" data-site-title={data.siteTitle}>
         <slot />
         <div id="modal-container"></div>
     </body>

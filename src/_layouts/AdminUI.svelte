@@ -1,17 +1,24 @@
 <script lang="ts">
+    import DialogHost from "@/_components/Dialog/DialogHost.svelte";
+
     import type { TMainSettings } from "@/schema/settings";
     import sideNav from "@/assets/adminSideNav"
-    import type { Snippet } from "svelte";
+    import { onMount, type Snippet } from "svelte";
     import Header1 from "@/_components/Header1.svelte"
+    import DialogProvider from "@/_components/Dialog/DialogProvider.svelte"
 
     type TProps = {
-      settings:TMainSettings,
+
       pageSlug:string,
       children:Snippet,
       pageTitle:string,
     }
-    let {settings,pageSlug,children,pageTitle}:TProps = $props()
+    let {pageSlug,children,pageTitle}:TProps = $props()
     let menuOpen = $state(false)
+    let siteTitle = $state("");
+    onMount(()=> {
+      siteTitle = document.body.dataset.siteTitle+" - Admin"||siteTitle;
+    })
 
 
 </script>
@@ -20,22 +27,22 @@
     <button aria-label="open menu" id="nav-menu-button " class="mr-2 md:hidden" onclick={(e)=>{e.preventDefault();menuOpen=true}}>
         <span class="icon icon-[carbon--menu] size-8"></span>
     </button>
-    <div class="font-mono text-sm flex-1 ">{settings.siteTitle} - Admin</div>
+    <div class="font-mono text-sm flex-1 ">{siteTitle}</div>
 </header>
 <div class="md:flex">
     <nav class={`
       fixed z-1 inset-0 bg-bg p-gutter hidden not-[.closed]:flex ${menuOpen?"opened":"closed"}
-      md:flex md:min-h-screen md:border-r md:static md:w-60
+      md:flex md:min-h-screen md:border-r md:static md:w-55
       `} >
         <div class="flex-1 mr-2">
             <a
                 class="text-lg block mb-8"
                 href="/admin/settings"
-            >{`${settings.siteTitle} - Admin`}</a>
+            >{`${siteTitle}`}</a>
             <div class="section">
                 {#each sideNav as n,i (n.url) }
                     <div class="mb-2">
-                        <a href={n.url} class={`${n.pageSlug == pageSlug ? "underline" : ""} flex items-center `}>
+                        <a href={n.url} class={`${n.pageSlug == pageSlug ? "underline" : ""} flex items-center hover:underline`}>
                             <span class={`icon ${n.icon} mr-2`} ></span>
                             <span class="flex-1">{n.title}</span>
                         </a>
@@ -69,3 +76,5 @@
         {@render children()}
     </div>
 </div>
+
+<DialogHost/>
