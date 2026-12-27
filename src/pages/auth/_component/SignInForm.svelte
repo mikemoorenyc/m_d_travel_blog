@@ -38,10 +38,10 @@
 
 <div class="h-4"></div>
 <Label id="email" label="Email address"/>
-<TextInput id="email" required bind:currentValue={email} type="email" placeholder=""></TextInput>
+<TextInput id="email" required currentValue={email} onchange={(e)=>{email=e}} type="email" placeholder=""></TextInput>
 <div class="h-4"></div>
 <Label id="password" label="Password"/>
-<TextInput id="password" required bind:currentValue={password} type="password" placeholder=""></TextInput>
+<TextInput id="password" required currentValue={password} onchange={(e)=>{password=e}} type="password" placeholder=""></TextInput>
 
 <div class="h-4"></div>
 

@@ -1,14 +1,15 @@
 @import "tailwindcss";
 @plugin "@iconify/tailwind4";
 @theme {
-    --font-headline: "Sofia Sans", sans-serif;
-    --font-sans: "Inter",-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-    --font-mono: "Source Code Pro", monospace;
+    --font-headline: var(--font-sofia-sans);
+    --font-sans: var(--font-inter);
+    --font-mono: var(--font-source-code-pro);
     --color-bg:var(--bg);
     --color-for:var(--for);
     --spacing-gutter:24px;
     --color-caution: var(--caution);
     --color-warning: var(--warning);
+    --color-info: var(--info);
 
 }
 :root {
@@ -16,17 +17,22 @@
     --for: #ffffff;
     --caution: #F2B8B5;
     --warning: #f1c21b;
+    --info : #4589ff;
 }
 @media(prefers-color-scheme: light) {
     :root {
         --bg:#F5F5F5;
         --for:#151515;
         --caution: #d10000;
+        --info: #0043ce;
     }
 }
 
 *:focus,*:before,*:after {
     outline:0;
+}
+button {
+    cursor: pointer;
 }
 
 /*Fix Icon layout*/

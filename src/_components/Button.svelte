@@ -86,6 +86,13 @@
     padding: 0 calc(var(--spacing)*6);
     font-weight: 600;
 }
+.sm {
+    height: calc(var(--spacing)*8);
+}
+.sm::after {
+    inset:2px;
+
+}
 .caution {
     background-color: var(--color-caution);
     border-color:var(--color-caution);

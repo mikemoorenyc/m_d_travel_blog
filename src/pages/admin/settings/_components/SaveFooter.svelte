@@ -1,6 +1,7 @@
 <script lang="ts">
     import Button from "@/_components/Button.svelte"
     import ModalBackDrop from "@/_components/ModalBackDrop.svelte";
+    import ModalContainer from "@/_components/ModalContainer.svelte";
     type TProps = {
       removeSaveWarning:()=>void,
       saveText:string,
@@ -20,9 +21,8 @@
 </div>
 
 {#if saving}
-	<ModalBackDrop closeFunction={()=>{}}>
-	    <div class="bg-bg border-2 p-5 text-xl">
-			Saving ...
-		</div>
-	</ModalBackDrop>
+    <ModalContainer message="Saving ...">
+
+    </ModalContainer>
+
 {/if}

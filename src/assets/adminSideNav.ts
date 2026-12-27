@@ -30,9 +30,9 @@ export default [
         icon: "icon-[carbon--settings]",
   },
   {
-      url: "/admin/deleted",
-      title: "Deleted items",
-      pageSlug: "deleted",
+      url: "/admin/trashed",
+      title: "Trashed items",
+      pageSlug: "trashed",
       icon: "icon-[carbon--trash-can]",
   },
 ];

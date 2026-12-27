@@ -2,6 +2,7 @@
 import "@/styles/global.css";
 import { actions } from "astro:actions";
 import faviconSizes from "@/assets/faviconSizes";
+import { Font } from "astro:assets";
 interface Props {
     pageTitle?: string;
     meta?: string;
@@ -23,12 +24,9 @@ const descriptionText = meta || data.siteDescription;
 <!doctype html>
 <html lang="en" class="bg-bg text-for">
     <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link
-            href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Sofia+Sans:ital,wght@0,1..1000;1,1..1000&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&display=swap"
-            rel="stylesheet"
-        />
+        <Font cssVariable="--font-inter" preload />
+        <Font cssVariable="--font-sofia-sans" preload />
+        <Font cssVariable="--font-source-code-pro" />
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
 
@@ -62,6 +60,8 @@ const descriptionText = meta || data.siteDescription;
     </head>
     <body class="" data-site-title={data.siteTitle}>
         <slot />
+        <div id="tooltip-container"></div>
+        <div id="toast-container"></div>
         <div id="modal-container"></div>
     </body>
 </html>

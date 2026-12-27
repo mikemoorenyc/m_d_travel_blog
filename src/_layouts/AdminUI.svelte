@@ -1,11 +1,13 @@
 <script lang="ts">
     import DialogHost from "@/_components/Dialog/DialogHost.svelte";
-
-    import type { TMainSettings } from "@/schema/settings";
+    import Portal from "svelte-portal";
+    import type { TMainSettings } from "@/_schema/settings";
     import sideNav from "@/assets/adminSideNav"
     import { onMount, type Snippet } from "svelte";
     import Header1 from "@/_components/Header1.svelte"
     import DialogProvider from "@/_components/Dialog/DialogProvider.svelte"
+    import { toastState } from "@/_components/admin/Toast/toast-store.svelte";
+    import Toast from "@/_components/admin/Toast/Toast.svelte";
 
     type TProps = {
 
@@ -76,5 +78,17 @@
         {@render children()}
     </div>
 </div>
+
+{#if toastState.toasts.length>0}
+    <Portal target="#toast-container">
+        <div class="fixed z-9 bottom-gutter left-gutter ">
+            {#each toastState.toasts as t}
+
+                <Toast toast={t}/>{/each}
+        </div>
+
+    </Portal>
+
+{/if}
 
 <DialogHost/>

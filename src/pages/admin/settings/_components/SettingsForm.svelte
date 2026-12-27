@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { type TMainSettings } from "@/schema/settings";
+    import { type TMainSettings } from "@/_schema/settings";
     import {actions} from "astro:actions"
     import FormContainer from "@/_components/admin/FormContainer.svelte"
     import { untrack } from "svelte";
@@ -9,6 +9,7 @@
     import SaveFooter from "./SaveFooter.svelte";
     import ModalBackDrop from "@/_components/ModalBackDrop.svelte";
     import {alert,confirm} from "@/_components/Dialog/dialog-store.svelte"
+    import ModalContainer from "@/_components/ModalContainer.svelte"
     type TProps = {
       settings:TMainSettings,
 
@@ -34,11 +35,11 @@
         error = update.error.message
         return ;
       }
-      formState="idle"
-     // formState = "success";
+      formState = "success";
       warning.removeSaveWarning();
-      await alert({message:"Settings saved successfully ✅"})
-      window.location.href=window.location.href;
+      setTimeout(()=> {
+        window.location.href=window.location.href;
+      },2000)
 
     }
 
@@ -59,13 +60,17 @@
         {/if}
 
         <FormContainer label="Site title" formId="siteTitle">
-            <TextInput id="siteTitle" bind:currentValue={formValues.siteTitle}/>
+            <TextInput id="siteTitle" currentValue={formValues.siteTitle} onchange={e=>{formValues.siteTitle=e}}/>
         </FormContainer>
         <FormContainer label="Site tagline" formId="siteTagline">
-            <TextInput id="siteTagline" bind:currentValue={formValues.siteTagline}/>
+            <TextInput id="siteTagline" currentValue={formValues.siteTagline} onchange={e=>{formValues.siteTagline}}/>
         </FormContainer>
         <FormContainer label="Site description" formId="siteDescription">
-            <TextInput type="textarea" id="siteDescription" bind:currentValue={formValues.siteDescription}/>
+            <TextInput type="textarea" id="siteDescription" currentValue={formValues.siteDescription} onchange={e=>{
+
+              formValues.siteDescription=e}}/>
+
+
         </FormContainer>
         <FormContainer label="Site emoji" formId="siteEmoji">
             <EmojiSelector currentEmoji={formValues.siteEmoji} onSelect={(emoji)=> {
@@ -79,9 +84,5 @@
 
     </form>
     {#if formState == "success"}
-        <ModalBackDrop closeFunction={()=>{}}>
-            <div class="bg-bg border-2 p-5 text-xl">
-			 ✅ Settings updated
-		</div>
-        </ModalBackDrop>
+        <ModalContainer message={'✅ Settings updated'}></ModalContainer>
     {/if}

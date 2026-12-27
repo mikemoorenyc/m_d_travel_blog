@@ -1,7 +1,7 @@
 import { defineAction, type ActionAPIContext } from "astro:actions";
 import {z} from "astro/zod"
 import { ActionError } from "astro:actions";
-import { MainSettings, type TMainSettings } from "@/schema/settings";
+import { MainSettings, type TMainSettings } from "@/_schema/settings";
 import { pool } from "@/utils/db";
 
 export const getMainSettings = async (): Promise<TMainSettings> => {
@@ -51,7 +51,7 @@ const updateMainSettings = async (data: TMainSettings): Promise<TMainSettings> =
 
 export const getAllSlugsDefault = async (type: string): Promise<{ slug: string, id: string }[]> => {
   try {
-    const { rows } = await pool.query(`SELECT slug,id FROM ${type}`);
+    const { rows } = await pool.query(`SELECT slug,id FROM posts WHERE type='${type}'`);
     let r = z.array(z.object({
       slug: z.string(),
       id:z.string()

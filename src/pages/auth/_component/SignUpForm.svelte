@@ -27,16 +27,16 @@
 </script>
 <form onsubmit={sendData}>
 <Label id="name" label="Full name"/>
-<TextInput id="name" bind:currentValue={name}  placeholder="Your first & last name"></TextInput>
+<TextInput id="name" currentValue={name} onchange={e=>{name=e}} placeholder="Your first & last name"></TextInput>
 <div class="h-4"></div>
 <Label id="email" label="Email address"/>
-<TextInput id="email" bind:currentValue={email} type="email" placeholder="aa@aa.aa"></TextInput>
+<TextInput id="email" currentValue={email} onchange={e=>{email=e}} type="email" placeholder="aa@aa.aa"></TextInput>
 <div class="h-4"></div>
 <Label id="password" label="Password"/>
-<TextInput id="password" bind:currentValue={password} type="password" placeholder="must be 12 characters long"></TextInput>
+<TextInput id="password" currentValue={password} onchange={e=>{password=e}} type="password" placeholder="must be 12 characters long"></TextInput>
 <div class="h-4"></div>
 <Label id="passwordConfirm" label="Confirm password"/>
-<TextInput id="passwordConfirm" bind:currentValue={passwordConfirm} type="password" placeholder="must match password"></TextInput>
+<TextInput id="passwordConfirm" currentValue={passwordConfirm} onchange={e=>{passwordConfirm=e}} type="password" placeholder="must match password"></TextInput>
 <div class="h-4"></div>
 
 <Button label="Sign up" ></Button>

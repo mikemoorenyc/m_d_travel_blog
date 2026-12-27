@@ -4,7 +4,7 @@ import SettingsForm from "./_components/SettingsForm.svelte";
 import { ActionError, actions } from "astro:actions";
 import AdminUI from "@/_layouts/AdminUI.svelte";
 
-import { MainSettings, type TMainSettings } from "@/schema/settings";
+import { MainSettings, type TMainSettings } from "@/_schema/settings";
 export const prerender = false;
 const { data, error } = await Astro.callAction(
     actions.settings.getMainSettings,
