@@ -5,10 +5,19 @@
       children:Snippet,
       container: HTMLElement,
       closeFunction:()=>void,
-      setDropdownPos?:(b:boolean)=>void
+      setDropdownPos?:(dim:TContainerDim)=>void
+    }
+    export type TContainerDim = {
+      w:number,
+      h:number,
+      x:number,
+      y:number,
+      maxH:number,
+      below:boolean,
+      hide:boolean
     }
     let visible=$state(false);
-    let containerDim = $state({
+    let containerDim = $state<TContainerDim>({
       w: 0,
       h: 0,
       x:0,
@@ -21,7 +30,7 @@
 
     $effect(()=> {
       if(!container) return ;
-      setPosition();
+      //setPosition();
       const rs = new ResizeObserver((entries)=> {
         for(const entry of entries) {
           if(entry.contentBoxSize) {
@@ -49,11 +58,12 @@
         h:container.offsetHeight,
         y:yValue,
         x:container.offsetLeft,
-        maxH: below?window.innerHeight-(topPos): bottomPos,
+        //maxH: below?window.innerHeight-(topPos) - 200: bottomPos - 200,
         below:below,
+        maxH:100,
         hide:yValue>window.innerHeight||yValue<1
       }
-      if(setDropdownPos) setDropdownPos(below)
+      if(setDropdownPos) setDropdownPos(containerDim)
     }
     let dropdownDom:HTMLElement
     const handleClick = (e:MouseEvent) => {
@@ -81,7 +91,7 @@
           overflow:hidden;
           ${containerDim.below?`top: 4px`:`bottom:4px`};
           left: 0;
-          max-height:${containerDim.maxH - 20}px;
+          max-height:${containerDim.maxH}px;
           `}>
             <div class={``}>
                 {@render children()}

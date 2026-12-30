@@ -1,13 +1,12 @@
 <script lang="ts">
-    import DropDownContainer from "@/_components/DropDownContainer.svelte";
     import { addToast } from "../Toast/toast-store.svelte";
     import { slugmaker } from "@/_lib/generateSlug";
     import type { TTag } from "@/_schema/tags";
     import { onMount } from "svelte";
-    import TextInput from "@/_components/TextInput.svelte";
     import {actions} from "astro:actions"
     import {alert} from "@/_components/Dialog/dialog-store.svelte"
     import Tag from "@/_components/Tag.svelte";
+    import SearchDropdown, { type TSearchDropdownOption } from "@/_components/SearchDropdown.svelte";
 type TProps = {
   savedTags: string[],
   addTag: (id:string) =>void,
@@ -47,9 +46,6 @@ let filteredInput = $derived.by(()=> {
   })
   return filtered;
 })
-let container = $state<HTMLElement>();
-let dropdownPos = $state<"above"|"below">("below")
-let dropdownOpen = $state(false)
 const createTags = async ()=> {
   if(searchInput.length<1) return ;
   const toAdd = searchInput.split(",").map(s=>s.trim());
@@ -103,7 +99,40 @@ const createTags = async ()=> {
     addTag(t.id);
   })
 
+
 }
+
+
+let optionsList = $derived.by(()=> {
+  let list:TSearchDropdownOption[]=[];
+  if(searchInput.split(",").length > 1) return [];
+  if(!slugMatch && searchInput.length>0) {
+    list.push({
+      title:`Add ${searchInput}`,
+      action: createTags,
+      icon: "icon-[carbon--add]",
+      id:"New"
+    })
+  }
+  filteredInput.forEach((item,i)=> {
+    list.push({
+      title:item.title,
+      id:item.id,
+      icon:savedTags.includes(item.id)?"icon-[carbon--checkbox-checked]":"icon-[carbon--checkbox]",
+      action: ()=> {
+        if(savedTags.includes(item.id)) {
+          removeTag(item.id);
+        } else {
+          addTag(item.id);
+        }
+        searchInput=""
+      }
+    })
+
+  })
+
+  return list;
+})
 </script>
 {#each currentTagList as tag }
     <Tag label={tag.title} dismissAction={()=> {
@@ -116,74 +145,4 @@ const createTags = async ()=> {
       }
     }} />
 {/each}
-<div class="relative" bind:this={container}>
-
-    <TextInput id="tagSearchInput" placeholder="Search for tags" size="sm" currentValue={searchInput} onchange={(input)=>{
-      searchInput = input;
-      dropdownOpen = input.length>0
-    }}
-        onkeydown={(e,target)=>{
-          if(e.code=="Enter") {
-            if(searchInput.length>0) {
-              createTags();
-              target?.blur();
-            }
-
-          }
-          if(e.code == "Escape") {
-            dropdownOpen=false;
-            searchInput="";
-            target?.blur();
-          }
-        }}
-
-        />
-
-</div>
-{#if dropdownOpen}
-    <DropDownContainer {container} setDropdownPos={(b)=>{dropdownPos = b?"below":"above"}} closeFunction={()=>{dropdownOpen=false; searchInput=""}}>
-<div class="max-h-full flex flex-col">
-    {#if filteredInput.length>0}
-        <div class="flex-1 overflow-x-hidden overflow-y-auto">
-            {#each filteredInput as item,i}
-                {@render dropdownButton({
-                  text: item.title,
-                  action:()=> {
-                    if(savedTags.includes(item.id)) {
-                      removeTag(item.id);
-                    } else {
-                      addTag(item.id);
-                    }
-                    searchInput=""
-                    dropdownOpen=false
-                  },
-                  icon:savedTags.includes(item.id)?"icon-[carbon--checkbox-checked]":"icon-[carbon--checkbox]"
-                })}
-
-            {/each}
-        </div>
-
-    {/if}
-
-
-{#if !slugMatch}
-    <hr class="border-t" />
-    {@render dropdownButton({
-        text:`Add ${searchInput}`,
-        action: () => {createTags();dropdownOpen=false;},
-        icon: "icon-[carbon--add]"
-    })}
-{/if}
-</div>
-    </DropDownContainer>
-{/if}
-
-{#snippet dropdownButton(btn:{text:string,action:()=>void,icon:string})}
-    <button class="flex w-full items-center font-mono text-sm px-1 py-2 hover:bg-for hover:text-bg" onclick={(e)=>{
-      e.preventDefault();
-      btn.action();
-    }}>
-        <span class={`${btn.icon} size-4 mr-1`}></span>
-        <span>{btn.text}</span>
-    </button>
-{/snippet}
+<SearchDropdown placeholder={"Search for tags..."} defaultEnter={createTags} {optionsList} bind:searchString={searchInput}></SearchDropdown>
